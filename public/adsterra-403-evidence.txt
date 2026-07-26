@@ -1,0 +1,44 @@
+ADSTERRA DISPLAY-UNIT 403 EVIDENCE  (intermittent, account-wide)
+Captured 2026-07-25, times in UTC. Tool: curl with a real browser User-Agent
+and the correct Referer header for each site.
+
+--------------------------------------------------------------------
+OBSERVATION 1 — ~02:00 UTC:  ALL THREE DISPLAY UNITS RETURNED HTTP 403
+--------------------------------------------------------------------
+  maitwerking.xyz  footer unit (key 7a8fa713...)   -> HTTP 403  (0 bytes)
+  foxyalexx.xyz    footer unit (key 76f80e9e...)   -> HTTP 403  (0 bytes)
+  foxyalexx.xyz    native banner (key 59aef4d7...) -> HTTP 403  (0 bytes)
+  (empty body, returned by throbexhaust.com / nginx)
+
+--------------------------------------------------------------------
+OBSERVATION 2 — 02:07 UTC:  SAME THREE URLs NOW RETURNED HTTP 200
+--------------------------------------------------------------------
+  maitwerking.xyz  footer unit (key 7a8fa713...)   -> HTTP 200 OK
+  foxyalexx.xyz    footer unit (key 76f80e9e...)   -> HTTP 200 OK
+  foxyalexx.xyz    native banner (key 59aef4d7...) -> HTTP 200 OK
+
+  Example response header (foxyalexx footer, 02:07 UTC):
+    HTTP/1.1 200 OK
+    Server: nginx/1.28.2
+    Date: Sat, 25 Jul 2026 02:07:30 GMT
+    Content-Type: application/javascript
+    Host: throbexhaust.com
+
+=> The 403 is INTERMITTENT: the same display-unit URLs flip between 403 and
+   200 within minutes, across two domains and multiple zones at once.
+
+--------------------------------------------------------------------
+CONTROL — Direct Link / smartlink (SAME account, same domain)
+--------------------------------------------------------------------
+  throbexhaust.com/zcy20yx5?key=c28a8f6b...  -> HTTP 200 OK  (works even while
+                                                the display units are 403ing)
+
+  => Only DISPLAY/BANNER formats are affected. The smartlink is unaffected,
+     which indicates the problem is account/zone-side, not a page/network
+     issue on our end (no VPN, proxy, or antiadblock in use).
+
+--------------------------------------------------------------------
+HOW TO RE-CAPTURE A LIVE 403 (for a screenshot to attach):
+  Open the site on mobile, open the browser's Developer Tools -> Network tab,
+  filter for "invoke.js", reload, and screenshot a request showing Status 403
+  from throbexhaust.com. (It is intermittent, so retry if it shows 200.)

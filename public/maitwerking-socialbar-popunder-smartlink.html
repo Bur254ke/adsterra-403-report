@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>maitwerking.xyz — Adsterra Social Bar, Popunder, Smartlink</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; padding-bottom: 160px; }
+  .meta { color: #555; margin-bottom: 24px; }
+  code { background: #f2f2f2; padding: 1px 4px; }
+  h2 { margin-top: 28px; }
+  a.smart { display: inline-block; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<h1>maitwerking.xyz — Social Bar / Popunder / Smartlink</h1>
+<p class="meta">
+  All three snippets below are the exact panel codes, unmodified. In production
+  the Social Bar and Popunder scripts are appended to <code>document.body</code>
+  on mount (id-guarded against duplicate injection); the behaviour is identical
+  to the static tags here.
+</p>
+
+<h2>Social Bar</h2>
+<p class="meta">Should render its own fixed widget once loaded.</p>
+<script type='text/javascript' src='//throbexhaust.com/61/14/26/611426a3a8e2d572a91b618d007dd646.js'></script>
+
+<h2>Popunder</h2>
+<p class="meta">
+  Attaches its own click listener and fires on the next qualifying user gesture.
+  Click anywhere on this page to trigger. We never fire it synthetically.
+</p>
+<script type='text/javascript' src='//throbexhaust.com/59/c6/0b/59c60bce2bc8aca97103aac87061d225.js'></script>
+
+<h2>Smartlink (Direct Link)</h2>
+<p class="meta">
+  Opened in production with
+  <code>window.open(url, "_blank", "noopener,noreferrer")</code> from a real
+  user tap only — category-chip switches, and a position gate at video #1 and
+  every 5th video. Never on page load, never without a gesture.
+</p>
+<a class="smart" href="https://throbexhaust.com/zcy20yx5?key=c28a8f6bad518928879ad76ad060c0fb" target="_blank" rel="noopener noreferrer">
+  Open smartlink
+</a>
+
+</body>
+</html>

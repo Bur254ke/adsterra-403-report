@@ -1,0 +1,30 @@
+Hi,
+
+Thanks for following up. To answer your questions directly: no VPN, no proxy,
+and no AntiAdblock on my sites. They are standard public websites
+(maitwerking.xyz and foxyalexx.xyz), with no cloaking or ad-block detection of
+any kind.
+
+The issue is that my display/banner units are intermittently returning
+HTTP 403 - and it happens account-wide, not just on one site or one zone.
+When my pages load your invoke.js, the request sometimes returns HTTP 403 with
+an empty body directly from your server (throbexhaust.com), before any ad can
+render. Minutes later the same URL can return HTTP 200 normally. I have
+confirmed this from a clean connection with the correct Referer header.
+
+It reproduces across multiple different zones on two different domains:
+  - maitwerking.xyz footer display unit
+  - foxyalexx.xyz footer display unit
+  - foxyalexx.xyz native banner unit
+
+Important detail: my Direct Link / smartlink on the SAME account and SAME
+domains works fine (HTTP 200) even at the moments the display units are 403ing.
+So it only affects display/banner formats, and it is intermittent - which
+points to something account-side rather than anything on my pages.
+
+Because it spans several zones and both domains at once, only affects display
+formats, and comes and goes, could you please check whether there is an
+account-level flag, domain-approval, or limitation on my publisher account
+causing these intermittent 403s on display units?
+
+I can provide response headers / logs on request. Thank you for your help.
